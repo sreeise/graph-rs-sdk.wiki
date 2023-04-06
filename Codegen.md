@@ -1,5 +1,7 @@
 WORK IN PROGRESS
 
+If you just want to play around and try something fast go straight to [Run The Code Generation](#run-the-code-generation) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
+
 **Codegen:**
 
 This wiki describes how to generate APIs for the graph-rs-sdk client using the OpenApi
