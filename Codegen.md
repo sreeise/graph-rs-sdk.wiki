@@ -82,7 +82,7 @@ So what does this mean exactly? In codegen we will want to separate these second
 into their own api client impl and store them in the team's directory. 
 
 Why don't we just store all methods in one single api client? For a detailed explanation on that see
-why-separate-api-clients-by-path.md
+[Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/why-seperate-api-clients-by-path)
 
 
 ## Resource Identity Enum (graph-core)
