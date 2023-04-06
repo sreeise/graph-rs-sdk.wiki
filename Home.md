@@ -1,4 +1,7 @@
-**Coming Soon:**
+# The graph-rs-sdk Wiki
 
-* Codegen how to
-* General info for becoming a contributor
+Knowledge base for graph-rs-sdk internal workings and codegen.
+
+* [Codegen](https://github.com/sreeise/graph-rs/wiki/Codegen) (Work in progress)
+* [Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/why-seperate-api-clients-by-path)
+* General info for becoming a contributor (Coming Soon
