@@ -1,6 +1,19 @@
 
 Why don't we just store all methods in one single api client?
 
+Meaning why does paths that start with `/teams/{team-id}` have links to another client `primaryChannel` with paths `/teams/{team-id}/primaryChannel`? 
+
+```rust
+client
+    .team("team-id")
+    .primaryChannel("primary-channel-id")
+    .get_primary_channel()
+```
+
+Could we not just store `get_primary_channel` and all other `primaryChannel` methods in the teams client? 
+
+### Explanation
+
 You could certainly try but your going to run into several issues and quickly due to several different factors:
 
 1. The OpenApi config that Microsoft provides has a habit of giving the same method names to requests
