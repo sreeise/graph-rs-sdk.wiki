@@ -1,0 +1,60 @@
+
+Why don't we just store all methods in one single api client?
+
+You could certainly try but your going to run into several issues and quickly due to several different factors:
+
+1. The OpenApi config that Microsoft provides has a habit of giving the same method names to requests
+   despite being totally different paths/APIs. A simple example is all of the $count paths
+
+I searched all usages of $count in the already generated teams directory and found 10+ usages such as:
+```yaml
+"/teams/sharedWithTeams/$count"
+"/teams/{team-id}/primaryChannel/tabs/$count"
+"/teams/{team-id}/allChannels/$count"
+"/teams/{team-id}/schedule/timesOff/$count"
+```
+
+In the OpenApi config Microsoft has decided the method name for all of these 10+ requests, which are distinct on their own,
+should be `count`. So, if you havn't figure it out already, having 10+ methods under the same impl will not compile.
+
+2. The client is much easier to use and find the APIs you want when they are divided logically by their paths.
+3. The OpenApi configs are heavily designed to aid in building API clients based on object oriented programming
+   languages. Rust is not so adept at building object oriented design unless you decide your going to use some odd
+   techniques and possibly anti-Rust patterns. The API clients themselves are using the `operation id` and `tags`
+   which is provided by OpenApi configs and provides a class hierarchy based on inheritance and polymorphism as well
+   as the method name. For instance:
+
+Trimmed down part of a request in the OpenApi config:
+```json
+{
+  "/sets": {
+    "description": "Provides operations to manage the sets property of the microsoft.graph.termStore.store entity.",
+    "get": {
+      "tags": [
+        "sites.store"
+      ],
+      "operationId": "sites.termStore.ListSets"
+    }
+  }
+}
+```
+
+4. Even if we could come up with a decent algorithm to get the correct hierarchy from the operation id, the OpenApi
+   configs are unfortunately all over the place when it comes to consistency with the naming and ids (sites, termStores),
+   used.
+    - They may have 2 or 3 operation id's which is suppose to be under the same `sites.termStore` hierarchy as some random
+      operation id that doesn't have any relation to any other class or operation id.
+    - They may totally botch the naming of the operation id to the point where its not even discernible what it was meant
+      to be just by reading it.
+5. Lastly, there are whole sets of operation ids where some random grouping of characters is tacked onto the end of the
+   operation id. Examples:
+
+These are two requests that are under the same reports API:
+
+```yaml
+operation_id: "reports.getTeamsUserActivityUserDetail-7554",
+operation_id: "reports.getTeamsUserActivityUserDetail-fba7"
+```
+
+I have yet to figure out what those characters on the end are referencing. If anyone finds out I would love to know.
+Even if we remove those characters at the end including the dash we are still left with the same method name.
