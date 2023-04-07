@@ -51,8 +51,6 @@ individual APIs themselves such as users, me, groups, sites, teams, etc.
 
 Read [First and Second Level Resources](https://github.com/sreeise/graph-rs/wiki/First-And-Second-Level-Resources)
 
-***
-
 ## 3. Resource Identity Enum (graph-core)
 
 So for teams we want to find out what second level resources we should use as their own api clients
@@ -89,9 +87,6 @@ things cleaner with such a large enum. Just go down the variants in alphabetical
 and pay less attention to what `remain` says about where to put it until you are close to alphabetical order
 because its recommendations may end up telling you to move it 50 places and compile each time to check before
 you get to the actual place its suppose to be.
-
-
-***
 
 ## 4. Second Level Resource Write Configuration
 
