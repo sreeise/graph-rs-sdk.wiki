@@ -56,7 +56,28 @@ individual APIs themselves such as users, me, groups, sites, teams, etc.
 
 ## 2. First and Second Level Resources
 
-Read [First and Second Level Resources](https://github.com/sreeise/graph-rs/wiki/First-And-Second-Level-Resources)
+### First Level Resource
+
+Or Top Level Resource is any resource that is the start of a path. Think of your main Graph Api resources such as
+```json
+"/me"
+"/users"
+"/teams"
+"/groups"
+```
+
+
+### Second Level Resources 
+
+Any paths, except parts of the path that are ids such as `{team-id}`, that come immediately after the first level resource in the path assuming that we skip over any id parts of the path.
+
+For example `primaryChannel` is a second level resource of `teams` in the path:
+
+```json
+"/teams/{team-id}/primaryChannel"
+```
+
+This is an important part to how the codgen is done internally. And there are other factors that go into whether a second level resource should be generated as a separate api client. If you want to know more Read [First and Second Level Resources](https://github.com/sreeise/graph-rs/wiki/First-And-Second-Level-Resources) 
 
 ## 3. Add Variants To Resource Identity Enum (graph-core)
 
