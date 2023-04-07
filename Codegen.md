@@ -182,7 +182,7 @@ In order for the client to go from teams to primaryChannel and Schedule we need 
 
 `ResourceSettings` stores imports and links between resources. 
 
-We will need to create the ResourceSettings for new clients that do not have one.
+We will need to create the ResourceSettings for new clients that do not have one yet.
 
 ```rust
 ResourceIdentity::Teams => ResourceSettings::builder(path_name, ri)
