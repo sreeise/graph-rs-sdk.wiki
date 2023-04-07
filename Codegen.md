@@ -2,7 +2,15 @@ WORK IN PROGRESS
 
 If you just want to play around and try something fast go straight to [Run The Code Generation](#run-the-code-generation) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
 
-This is going to change the actual code in the repositiory so don't try to open this file programmatically or get a lock on it. That would be kinda dumb to do. I won't admit to doing that before but I can say its happened with codegen in this repo and I wrote the codegen so take that how you want. 
+This is going to change the actual code in the repositiory so don't try to open this file programmatically or get a lock on it. That would be kinda dumb to do. I won't admit to doing that before but I can say its happened with codegen in this repo and I wrote the codegen so take that how you want.   
+
+## Table Of Contents
+* [1. Create A Test File](#1-create-a-test-file)
+* [2. First and Second Level Resources](t#2-first-and-second-level-resources)
+* [3. Add Variants To Resource Identity Enum (graph-core)](#3-add-variants-to-resource-identity-enum-graph-core)
+* [4. Second Level Resource Write Configuration](#4-second-level-resource-write-configuration)
+* [5. First Level Resource Write Configuration](#5-first-level-resource-write-configuration)
+* [6. Run The Code Generation](#6-run-the-code-generation)
 
 **Codegen:**
 
@@ -28,7 +36,7 @@ with `teams` such as `/teams/$count`.
 The OpenApi object has convenience debug methods and generating clients such as
 `debug_path_contains` and `debug_path_contains_all`.
 
-`/examples/test.rs`:
+> /examples/test.rs
 ```rust
 use graph_codegen::openapi::OpenApi;
 
@@ -44,14 +52,13 @@ the word `teams`. There is many paths printed but we can break it down
 into categories. First we get paths that start with `/teams` and of those
 we can break those down by looking at what is called in codegen as a 
 **first second level resource**. Think of a resource as the names of the
-individual APIs themselves such as users, me, groups, sites, teams, etc. 
-
+individual APIs themselves such as users, me, groups, sites, teams, etc.
 
 ## 2. First and Second Level Resources
 
 Read [First and Second Level Resources](https://github.com/sreeise/graph-rs/wiki/First-And-Second-Level-Resources)
 
-## 3. Resource Identity Enum (graph-core)
+## 3. Add Variants To Resource Identity Enum (graph-core)
 
 So for teams we want to find out what second level resources we should use as their own api clients
 under the teams directory and also tell the codegen to ignore those paths when generating the teams
@@ -136,14 +143,11 @@ ResourceIdentity::Teams =>
     WriteConfiguration::builder(resource_identity)
         .children(vec![
             get_write_configuration(ResourceIdentity::PrimaryChannel),
-            get_write_configuration(ResourceIdentity::SharedWithTeams),
-            get_write_configuration(ResourceIdentity::TeamsTags),
             get_write_configuration(ResourceIdentity::Schedule),
-            get_write_configuration(ResourceIdentity::TeamsMembers),
         ]
-        )
-        .build()
-        .unwrap(),
+    )
+    .build()
+    .unwrap(),
 ```
 
 - Top level resources are special because they can be used to generate multiple other api clients when those api clients
