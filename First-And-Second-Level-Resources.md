@@ -39,7 +39,7 @@ As well as the primaryChannel paths that we find when printing out paths contain
 This tells us that both `schedule` and `primaryChannel` will be second level resources. 
 
 So what does this mean exactly? In codegen we will want to separate these second level resources
-into their own api client impl and store them in the team's directory. Why don't we just store all methods in one single api client? For a detailed explanation on that see [Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/why-seperate-api-clients-by-path)
+into their own api client impl and store them in the team's directory. Why don't we just store all methods in one single api client? For a detailed explanation on that see [Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/Path-Based-Clients)
 
 ***
 
