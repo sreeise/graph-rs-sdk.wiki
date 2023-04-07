@@ -44,6 +44,8 @@ we can break those down by looking at what is called in codegen as a
 **first second level resource**. Think of a resource as the names of the
 individual APIs themselves such as users, me, groups, sites, teams, etc. 
 
+## First and Second Level Resources
+
 A first level resource is one only those resources who have their name/path such as `/teams`
 at the very start of the path or is first in the path. These resources
 are referred to in codegen as `first level resources` and that is how they
@@ -83,11 +85,50 @@ As well as the primaryChannel paths that we find when printing out paths contain
 This tells us that both `schedule` and `primaryChannel` will be second level resources. 
 
 So what does this mean exactly? In codegen we will want to separate these second level resources
-into their own api client impl and store them in the team's directory. 
+into their own api client impl and store them in the team's directory. Why don't we just store all methods in one single api client? For a detailed explanation on that see [Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/why-seperate-api-clients-by-path)
 
-Why don't we just store all methods in one single api client? For a detailed explanation on that see
-[Why seperate clients by path](https://github.com/sreeise/graph-rs/wiki/why-seperate-api-clients-by-path)
 
+***
+
+## Built In Methods For Finding Second Level Resources
+
+The OpenApi object has a method that can return the second level resources of a given path as well and it is 
+generally pretty accurate but its still necessary to make sure that the second level resources are ones
+that actually need to be generated and also that there are not more second level resources that are missing:
+
+```rust
+
+use graph_codegen::openapi::OpenApi;
+
+fn main() {
+    let open_api = OpenApi::default();
+
+    // Returns BTreeSet<String>
+    let resources = open_api.first_second_level_resources("teams");
+    println!("{:#?}", resources);
+}
+
+```
+
+This prints out:
+
+```json
+
+{
+    "channels",
+    "installedApps",
+    "primaryChannel",
+    "schedule",
+    "tags",
+}
+```
+
+The only one not currently implemented as a separate client is `installedApps`. Those methods are part of the `TeamsIdApiClient`.
+`installedApps` could easily be implemented as a seperate client as well. I chose not to change `installedApps` because those
+methods were not in conflict with other methods, such as same method names, and there wasn't a large number of requests but the number
+is around 9.
+
+***
 
 ## Resource Identity Enum (graph-core)
 
@@ -126,6 +167,9 @@ and pay less attention to what `remain` says about where to put it until you are
 because its recommendations may end up telling you to move it 50 places and compile each time to check before
 you get to the actual place its suppose to be.
 
+
+***
+
 ## Second Level Resource Write Configuration
 
 In order to generate these there separate clients: `teams`, `schedule`, and `primaryChannel` we need to have
@@ -150,12 +194,8 @@ ResourceIdentity::PrimaryChannel => WriteConfiguration::second_level_builder(Res
 has and I left it in here as an example. These are paths, third/fourth+ level resources, that come after `primaryChannel` that
   - are either too large to not be their own api client
   - are used by multiple different API clients and therefore its easier to implement them once and then link to them
-  - are from outer space and for some reason have the exact same method names, like 5 and 6 + method names, as the current
-  api client method names but with completely different paths. However, some api clients have the exact
-  same API request such as I mentioned with $count.
-- IMPORTANT: Last is the `.path(&str)` method that is abstracted in the `second_level_builder` call. This sets the path
-  to look for using the `ResourceIdentity`. So after the trim `/teams/{team-id}` happens codegen will look for `primaryChannel`
-  in the path.
+  - are from outer space and for some reason have the exact same method names, like 5 and 6 + method names, as the current api client method names but with completely different paths. However, some api clients have the exact same API request such as I mentioned with $count.
+- IMPORTANT: Last is the `.path(&str)` method that is abstracted in the `second_level_builder` call. This sets the path to look for using the `ResourceIdentity`. So after the trim `/teams/{team-id}` happens codegen will look for `primaryChannel` in the path.
 
 Another thing that is abstracted is the filters. The `ResourceIdentity` enums here are used to filter down the OpenApi config
 from the 100s of resources available to just the `Teams` resource and then to just the `PrimaryChannel` resource.
