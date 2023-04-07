@@ -9,6 +9,8 @@ This is going to change the actual code in the repositiory so don't try to open 
 This wiki describes how to generate APIs for the graph-rs-sdk client using the OpenApi
 configs from the Microsoft Graph ms-metadata repository.
 
+## 1. Create A Test File
+
 First, create a file called test.rs in the examples directory.
 
     mkdir examples/test.rs
@@ -44,15 +46,14 @@ we can break those down by looking at what is called in codegen as a
 **first second level resource**. Think of a resource as the names of the
 individual APIs themselves such as users, me, groups, sites, teams, etc. 
 
-***
 
-## First and Second Level Resources
+## 2. First and Second Level Resources
 
 Read [First and Second Level Resources](https://github.com/sreeise/graph-rs/wiki/First-And-Second-Level-Resources)
 
 ***
 
-## Resource Identity Enum (graph-core)
+## 3. Resource Identity Enum (graph-core)
 
 So for teams we want to find out what second level resources we should use as their own api clients
 under the teams directory and also tell the codegen to ignore those paths when generating the teams
@@ -92,7 +93,7 @@ you get to the actual place its suppose to be.
 
 ***
 
-## Second Level Resource Write Configuration
+## 4. Second Level Resource Write Configuration
 
 In order to generate these there separate clients: `teams`, `schedule`, and `primaryChannel` we need to have
 a `WriteConfiguration` object. For simplicity the `WriteConfiguration` has builder methods for first level
@@ -131,7 +132,7 @@ ResourceIdentity::Schedule => WriteConfiguration::second_level_builder(ResourceI
     .build()
     .unwrap(),
 ```
-## First Level Resource Write Configuration
+## 5. First Level Resource Write Configuration
 
 The [Teams configuration](https://github.com/sreeise/graph-rs/blob/59269f3a5864015bbdf37b337bf16835b1d7d8cc/graph-codegen/src/settings/resource_settings.rs#L1875-L1886):
 
@@ -154,7 +155,7 @@ ResourceIdentity::Teams =>
 are their children. You can see the `.children` method takes a list of `WriteConfiguration` 
 
 
-## Run The Code Generation
+## 6. Run The Code Generation
 ```rust
 use graph_codegen::macros::OpenApiParser;
 use graph_codegen::openapi::OpenApi;
