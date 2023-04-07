@@ -10,7 +10,8 @@ This is going to change the actual code in the repositiory so don't try to open 
 * [3. Add Variants To Resource Identity Enum (graph-core)](#3-add-variants-to-resource-identity-enum-graph-core)
 * [4. Second Level Resource Write Configuration](#4-second-level-resource-write-configuration)
 * [5. First Level Resource Write Configuration](#5-first-level-resource-write-configuration)
-* [6. Run The Code Generation](#6-run-the-code-generation)
+* [6. Add Links Between Resources](#6-add-links-between-resources)
+* [7. Run The Code Generation](#7-run-the-code-generation)
 
 **Codegen:**
 
