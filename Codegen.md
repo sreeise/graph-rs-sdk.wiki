@@ -6,7 +6,7 @@ This is going to change the actual code in the repositiory so don't try to open 
 
 ## Table Of Contents
 * [1. Create A Test File](#1-create-a-test-file)
-* [2. First and Second Level Resources](t#2-first-and-second-level-resources)
+* [2. First and Second Level Resources](#2-first-and-second-level-resources)
 * [3. Add Variants To Resource Identity Enum (graph-core)](#3-add-variants-to-resource-identity-enum-graph-core)
 * [4. Second Level Resource Write Configuration](#4-second-level-resource-write-configuration)
 * [5. First Level Resource Write Configuration](#5-first-level-resource-write-configuration)
