@@ -174,8 +174,68 @@ ResourceIdentity::Teams =>
 - Top level resources are special because they can be used to generate multiple other api clients when those api clients
 are their children. You can see the `.children` method takes a list of `WriteConfiguration` 
 
+## 6. Add Links Between Resources
 
-## 6. Run The Code Generation
+In order for the client to go from teams to primaryChannel and Schedule we need to make sure the codegen adds links between the resources
+
+### [Add The Teams Resource Settings](https://github.com/sreeise/graph-rs/blob/00a6a81730b4e2d33b55206d95caa0fa021676b1/graph-codegen/src/settings/resource_settings.rs#L693-L709)
+
+`ResourceSettings` stores imports and links between resources. 
+
+```rust
+ResourceIdentity::Teams => ResourceSettings::builder(path_name, ri)
+    .imports(vec!["crate::users::*", "crate::teams::*"])
+    .api_client_links(vec![
+        ApiClientLinkSettings(Some("TeamsIdApiClient"),
+	   vec![
+	        ApiClientLink::Struct("primary_channel", "PrimaryChannelApiClient"),
+                ApiClientLink::Struct("schedule", "ScheduleApiClient"),
+	     ]
+        )
+]).build().unwrap(),
+```
+
+
+- `Some("TeamsIdApiClient")`: Tells `ApiClientLinkSettings`, used by codegen, that these links will be in the impl for `TeamsIdApiClient`.
+- The [macro queue writer](https://github.com/sreeise/graph-rs/blob/master/graph-codegen/src/macros/macro_queue_writer.rs) is basically where all the macros are written for the project and
+where the [names are created](https://github.com/sreeise/graph-rs/blob/00a6a81730b4e2d33b55206d95caa0fa021676b1/graph-codegen/src/macros/macro_queue_writer.rs#L458) for the api clients.
+
+In the case of Teams its similar to:
+
+```rust
+let name = ResourceIdentity::Teams.exact_pascal_case(); // "Teams"
+let api_client_name = format!("{name}IdApiClient"); // TeamsIdApiClient
+``` 
+
+Whereas Teams without the id would be:
+
+```rust
+let name = ResourceIdentity::Teams.exact_pascal_case(); // "Teams"
+let api_client_name = format!("{name}ApiClient"); // TeamsApiClient
+``` 
+
+The `ApiClientLink::Struct("primary_channel", "PrimaryChannelApiClient"),` will add a macro call to the [impl of `TeamsIdApiClient`](https://github.com/sreeise/graph-rs/blob/00a6a81730b4e2d33b55206d95caa0fa021676b1/src/teams/request.rs#L39)
+
+```rust
+ApiClientLink::Struct("primary_channel", "PrimaryChannelApiClient"), // ApiClientLink::Struct is for non id clients
+ApiClientLink::StructId("team", "TeamsIdApiClient"); // ApiClientStructId is for id clients.
+
+
+impl TeamsIdApiClient {
+    api_client_link!(primary_channel, PrimaryChannelApiClient);
+}
+```
+
+And this allows us to do calls like so:
+
+```rust
+client
+   .team("TEAM_ID")
+   .primary_channel()
+   .get_primary_channels();
+```
+
+## 7. Run The Code Generation
 ```rust
 use graph_codegen::macros::OpenApiParser;
 use graph_codegen::openapi::OpenApi;
