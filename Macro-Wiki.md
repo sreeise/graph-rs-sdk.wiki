@@ -36,7 +36,7 @@ post!(
 
 ## ApiClient Macros
 
-
+The macro names or naming conventions, if you can call it that, are subject to change.
 
 ***
 The `api_client_link` macro generates a method that will transfer control from one `ApiClient` to another as well as extend any path parameters onto the url that are currently known.
