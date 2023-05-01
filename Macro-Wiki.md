@@ -11,6 +11,8 @@ resource_api_client!(UsersApiClient, UsersIdApiClient, ResourceIdentity::Users);
 
 ## Http Macros
 
+The http macros are implemented using a combination of fields with some variable length argument _magic_ and some specific identifier fields. 
+All http macros and the code that builds the request components can be found here: https://github.com/sreeise/graph-rs-sdk/blob/master/src/client/api_macros/macros.rs
 
 ```rust
 get!(
