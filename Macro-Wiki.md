@@ -27,12 +27,20 @@ post!(
     path: "/users/getAvailableExtensionProperties",
     body: true
 );
+
+get!(
+    doc: "Get agreementAcceptances from users",
+    name: get_agreement_acceptances,
+    path: "/users/{{RID}}/agreementAcceptances/{{id}}",
+    params: agreement_acceptance_id
+);
 ```
 
 * **doc**: Description of API that this method calls shown as a doc comment on the method itself. These descriptions are taken directly from the OpenApi configs.
 * **name**: The name of the method.
 * **path**: The url path for the api that this method calls without the v1 or beta specific path parts. The macro may only include part of the path   for this Api and the full path is built once the request path has been fully determined. This happens when you call the final method in the chaining process of the client such as `client.me().get_user()`. The chain was `.me().get_user()` and the final method is `get_user()`.
 * **body**: The only time body is included in the macro is when the api request requires a body. There is no `body: false` in the current maturation of the macros. The `body: true` is just an identifier to tell the code generation that it should also include a parameter for the body when generating this method.
+* **params**: The URL path parameters listed in order of where they injected into the path. These path parameters are used primarily as a way to show syntax highliting when using this library. The names shown for params is what the names will be for the parameters of the method call. The URL path above has the injection points for `{{RID}}` and `{{id}}`. The RID path part is a name used internally to tell the path builder to use the id value stored for the current api client. This value is given to any `IdApiClient` when they are initialized. For instance when a user id api client is created: `client.user("id")` - the `"id"` is stoed in the new `UsersIdApiClient` struct object created from calling `user("id")` and this id is what is injected into the path parameter `"{{RID}}"`.
 
 
 
