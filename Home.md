@@ -6,3 +6,7 @@ Knowledge base for graph-rs-sdk internal workings and codegen.
 * [Api Client Macros](https://github.com/sreeise/graph-rs-sdk/wiki/Macro-Wiki)
 * [Why seperate clients by path](https://github.com/sreeise/graph-rs-sdk/wiki/why-seperate-api-clients-by-path)
 * General info for becoming a contributor (Coming Soon)
+
+# Security
+
+- Please report any security vulnerabilities using the GitHub Security tab -> [Private Vulnerability Reporting](https://github.com/sreeise/graph-rs-sdk/security/advisories?state=Triage)
