@@ -28,7 +28,7 @@ The workflow for contirbutions to code as the same for most projects on GitHub. 
 
 The crate is mainly divided up into a few categories which are also crates: 
 
-- **graph-http**: Implementation of and execution of requests and http related extensions or abstractions such as paging. 
-- **graph-oauth**: OAuth implementation. This should always follow the OAuth 2.0 reference and the Microsoft guidelines where possible. Security issues should be reported using private vulnerability reporting. 
+- `graph-http`: Implementation of and execution of requests and http related extensions or abstractions such as paging. 
+- `graph-oauth`: OAuth implementation. This should always follow the OAuth 2.0 reference and the Microsoft guidelines where possible. Security issues should be reported using private vulnerability reporting. 
 - `src (main crate)`: Houses all api client methods generated and the client itself. 
-- `Codegen` - Parsing of OpenApi configs and the macro writing of api clients 
+- `Codegen`: Parsing OpenApi configs and the macro writing of api clients 
