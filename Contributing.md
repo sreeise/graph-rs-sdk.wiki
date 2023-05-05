@@ -1,5 +1,9 @@
 This project welcomes all who would like to contribute. There are multiple ways to get involved. For the most part the current contributors are also users of the crate, so most contributions are code related. But there are plenty of tasks that can be taken up for anyone wanting to contribute and help regardless. 
 
+- [New Contributors](#new-contributors)
+- [Contributing to code](#contributing-to-code)
+- [If you have industry experience](#related-expertise-and-experience)
+
 # New Contributors 
 
 Because this crate is maintained by only a few people there will not generally be specific bug/tickets that have a first-time contributor label. However, there are a few things first time contributors can do that are easier to start with: 
