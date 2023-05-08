@@ -1,6 +1,6 @@
 WORK IN PROGRESS
 
-If you just want to play around and try something fast go straight to [Run The Code Generation](#[run-the-code-generation](#7-run-the-code-generation)) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
+If you just want to play around and try something fast go straight to [Run The Code Generation](#7-run-the-code-generation) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
 
 This is going to change the actual code in the repositiory so don't try to open this file programmatically or get a lock on it. That would be kinda dumb to do. I won't admit to doing that before but I can say its happened with codegen in this repo and I wrote the codegen so take that how you want.   
 
