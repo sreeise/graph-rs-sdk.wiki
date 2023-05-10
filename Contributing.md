@@ -9,7 +9,9 @@ $ cargo build
 # Testing
 
 The tests are using a sanboxed environment for testing against Microsoft graph and Azure Active Directory.
-To run the complete tests you will actually need credentials that are from the Active Directory applications in this sandbox environment. 
+To run the complete tests you will actually need credentials that are from the Active Directory applications in this sandbox environment.
+However, we cannot just hand these out as it is a security issue.
+ 
 Because of this, the GitHub actions will only pass the tests when run on pull requests created by the maintainer. There is only one
 test that actually causes the failure when running `cargo test` without these credentials and you will typically see the failure
 saying something in relation to being unable to get an access token. 
