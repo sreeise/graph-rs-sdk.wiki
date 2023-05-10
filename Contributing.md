@@ -1,3 +1,33 @@
+# Building
+
+The project is a normal rust build. 
+
+```bash
+$ cargo build
+```
+
+# Testing
+
+The tests are using a sanboxed environment for testing against Microsoft graph and Azure Active Directory.
+To run the complete tests you will actually need credentials that are from the Active Directory applications in this sandbox environment. 
+Because of this, the GitHub actions will only pass the tests when run on pull requests created by the maintainer. There is only one
+test that actually causes the failure when running `cargo test` without these credentials and you will typically see the failure
+saying something in relation to being unable to get an access token. 
+
+The testing is an area that needs work to make it easier for every contributor to test their own changes. However, you can still test
+any logic you have outside of actual calls to the sandbox environment. 
+
+
+### Other ways to test
+
+- If your in the repo itself, you can create the file `examples/test.rs` in order to run manual tests. This file is in the `.gitignore` and so
+will not be pushed to GitHub. 
+- You can also create another cargo lib or binary locally and use a local copy of graph-rs-sdk as a depenency to manually test.
+- There are still many tests that do not require credentials for the sandbox environment. Most of those are ones that are testing the functionality of the client and the verfification of creating the url path and query params for various requests. These tests are great in catching issues with how the url path is built which is using the handlebars crate internally to format the path. These types of tests and any other logic tests that do not need to call the sandbox environment are extremely helpful.
+
+
+# Contributing
+
 This project welcomes all who would like to contribute. There are multiple ways to get involved. For the most part the current contributors are also users of the crate, so most contributions are code related. But there are plenty of tasks that can be taken up for anyone wanting to contribute and help regardless. 
 
 - [New Contributors](#new-contributors)
