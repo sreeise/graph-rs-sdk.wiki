@@ -28,7 +28,9 @@ I searched all usages of $count in the already generated teams directory and fou
 ```
 
 In the OpenApi config Microsoft has decided the method name for all of these 10+ requests, which are distinct on their own,
-should be `count`. So, if you havn't figure it out already, having 10+ methods under the same impl will not compile.
+should be `count`. So, if you havn't figure it out already, having 10+ methods under the same impl will not compile. For methods
+like `count` this is mainly due to how the OpenApi configs are designed to be implemented by object oriented programming languages
+and therefore the amount of times we see `count` is not necessarily reflective of poor OpenAPI configurations. We will get to that later however. 
 
 2. The client is much easier to use and find the APIs you want when they are divided logically by their paths.
 3. The OpenApi configs are heavily designed to aid in building API clients based on object oriented programming
