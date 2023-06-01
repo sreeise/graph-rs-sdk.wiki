@@ -1,6 +1,6 @@
 # Testing PR's
 
-# Github Actions Causes Tests Failures
+### Github Actions Causes Tests Failures
 
 The tests are using a sanboxed environment for testing against Microsoft graph and Azure Active Directory.
 To run the complete tests you will actually need credentials that are from the Active Directory applications in this sandbox environment.
