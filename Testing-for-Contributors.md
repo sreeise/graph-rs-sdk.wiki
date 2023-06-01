@@ -15,7 +15,7 @@ any logic you have outside of actual calls to the sandbox environment.
 
 ### Other ways to test
 
-- If your in the repo itself, you can create the file `examples/test.rs` in order to run manual tests. This file is in the `.gitignore` and so
+- If your in the repo itself, you can create the file `examples/test.rs` in order to run your own manual tests. This file is in the `.gitignore` and so
 will not be pushed to GitHub. 
 - You can also create another cargo lib or binary locally and use a local copy of graph-rs-sdk as a depenency to manually test.
 - There are still many tests that do not require credentials for the sandbox environment. Most of those are ones that are testing the functionality of the client and the verification of creating the url path and query params for various requests. These tests are great in catching issues with how the url path is built which is using the handlebars crate internally to format the path. These types of tests and any other logic tests that do not need to call the sandbox environment are extremely helpful.
