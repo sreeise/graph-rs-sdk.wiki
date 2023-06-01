@@ -1,7 +1,8 @@
+_Codegen Related Information_
 
-Why don't we just store all methods in one single api client?
+## How clients are generated using paths
 
-Meaning why does paths that start with `/teams/{team-id}` have links to another client `primaryChannel` with paths `/teams/{team-id}/primaryChannel`? 
+As example, paths that start with `/teams/{team-id}` have links to another client `primaryChannel` with paths `/teams/{team-id}/primaryChannel`? 
 
 ```rust
 client
@@ -10,11 +11,11 @@ client
     .get_primary_channel()
 ```
 
-Could we not just store `get_primary_channel` and all other `primaryChannel` methods in the teams client? 
-
 ### Explanation
 
-You could certainly try but your going to run into several issues and quickly due to several different factors:
+You could certainly try to store these different api methods under one client since their paths start with the same resource (teams) but your going to run into several issues and quickly. Those issues were the reason for several design decisions about codegen and the library itself. Its important to understand these reasons to understand how codegen parses and writes the api impls. 
+
+The following lists the reasons and gives some explanation of design decisions made because of them:
 
 1. The OpenApi config that Microsoft provides has a habit of giving the same method names to requests
    despite being totally different paths/APIs. A simple example is all of the $count paths
