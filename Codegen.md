@@ -1,6 +1,27 @@
-WORK IN PROGRESS
+Generating APIs
 
-If you just want to play around and try something fast go straight to [Run The Code Generation](#7-run-the-code-generation) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
+This article goes over generating the individual resources of Microsoft Graph as API clients and how
+to add missing API calls.
+
+
+### Quick Example
+
+If you just want to play around and try something fast to see how codegen works
+then the following example will generate the Teams Api.
+
+
+```rust
+use graph_codegen::macros::OpenApiParser;
+use graph_codegen::openapi::OpenApi;
+use graph_codegen::settings::get_write_configuration;
+use graph_core::resource::ResourceIdentity;
+
+fn main() {
+    OpenApi::write(get_write_configuration(ResourceIdentity::Teams));
+}
+```
+
+Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
 
 ## Table Of Contents
 * [1. Create A Test File](#1-create-a-test-file)
