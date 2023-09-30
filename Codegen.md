@@ -2,8 +2,6 @@ WORK IN PROGRESS
 
 If you just want to play around and try something fast go straight to [Run The Code Generation](#7-run-the-code-generation) and try running that. Any client that is already generated should generate about the same thing posibly minus or plus a few methods depending on how Microsoft updated the OpenApi configs. There also might be some rearranging of the methods in their order but that really doesnt matter. 
 
-This is going to change the actual code in the repositiory so don't try to open this file programmatically or get a lock on it. That would be kinda dumb to do. I won't admit to doing that before but I can say its happened with codegen in this repo and I wrote the codegen so take that how you want.   
-
 ## Table Of Contents
 * [1. Create A Test File](#1-create-a-test-file)
 * [2. First and Second Level Resources](#2-first-and-second-level-resources)
@@ -17,6 +15,10 @@ This is going to change the actual code in the repositiory so don't try to open 
 
 This wiki describes how to generate APIs for the graph-rs-sdk client using the OpenApi
 configs from the Microsoft Graph ms-metadata repository.
+
+If you have not yet, you will want to clone this repository. The project is configured to generate code inside of the graph-rs-sdk repository and is not configured for other use cases nor is the graph-codegen crate being exported in the graph-rs-sdk crate.
+
+This is going to change the code in the repositiory without regard to any previous changes you may have made. Consider checking out out a new branch or making sure to commit any needed changes.
 
 ## 1. Create A Test File
 
