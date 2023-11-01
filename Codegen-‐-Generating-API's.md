@@ -9,6 +9,8 @@ to add missing API calls.
 If you just want to play around and try something fast to see how codegen works
 then the following example will generate the Teams Api.
 
+Clone the project and create a test.rs file in the examples directory and add the code below. test.rs is already in the .gitignore for testing and codegen use.
+
 
 ```rust
 use graph_codegen::macros::OpenApiParser;
@@ -262,6 +264,19 @@ client
 ```
 
 ## 7. Run The Code Generation
+
+Create a test.rs file in the examples directory and add the code below. test.rs is already in the .gitignore for testing and codegen use.
+
+
+Run test.rs
+
+`cargo run --example test.rs`
+
+then run cargo format:
+
+`cargo fmt`
+
+
 ```rust
 use graph_codegen::macros::OpenApiParser;
 use graph_codegen::openapi::OpenApi;
