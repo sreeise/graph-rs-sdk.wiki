@@ -1,6 +1,16 @@
 # Paging
 
-As mentioned in the main readme, The Graph API will limit the number of returned items per page even if you specify a very large `.top()` value and will provide a `next_link` link for you to retrieve the next batch. You can use the `.paging()` method to access several
+## Overview
+
+Paging handles scenarios where the response body is a truncated version of the data and a URL is provided
+to continue calling and getting the rest of the data. Paging can consist of multiple links in the call chain.
+
+This is an more in depth guide to paging and how the SDK can be used to make paging calls.
+
+## Graph API Paging Limits
+
+The Graph API will limit the number of returned items per page even if you specify a very large `.top()` value and will
+provide a `next_link` link for you to retrieve the next batch. You can use the `.paging()` method to access several
 different ways to get/call next link requests.
 
 ## Paging consumes the reqwest::Response
