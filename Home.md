@@ -5,6 +5,7 @@
 Knowledge base for graph-rs-sdk internal workings and codegen.
 
 * [Codegen](https://github.com/sreeise/graph-rs-sdk/wiki/Codegen-%E2%80%90-Generating-API's)
+  * [How To Generate API Clients](https://github.com/sreeise/graph-rs-sdk/wiki/Codegen-%E2%80%90-Generating-API's)
   * [Generating APIs Using Paths - Detailed Explanation](https://github.com/sreeise/graph-rs-sdk/wiki/Path-Based-Clients)
   * [Graph Resources and Sub Resources (First/Second Level Resources)](https://github.com/sreeise/graph-rs-sdk/wiki/First-And-Second-Level-Resources)
 * [Api Client Macros](https://github.com/sreeise/graph-rs-sdk/wiki/Macro-Wiki)
