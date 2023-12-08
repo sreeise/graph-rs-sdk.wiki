@@ -22,10 +22,8 @@ before getting the response.
 
 ## Paging Pitfalls
 
-For paging, the response bodies are returned in a result, `Result<T, ErrorMessage>` when calling `body()` or `into_body()`
-where errors are typically due to deserialization when the Graph Api returns error messages in the `Response` body. 
-For instance, if you were to call the Graph Api using paging with a custom type and your access token has already 
-expired the response body will be an error because the response body could not be converted to your custom type.
+For paging, the response bodies are returned in a result, `Result<T, ErrorMessage>`. The response body is where Microsoft Graph returns errors in API responses. When the response body is an error from Microsoft Graph, the body is converted to a `ErrorMessage`. For instance, if you were to call the Graph Api using paging with a custom type and your access token has already expired the response body will be an error because the response body could not be converted to your custom type.
+
 Because of the way Microsoft Graph returns errors as `Response` bodies, using `serde_json::Value`, for paging
 calls will return those errors as `Ok(serde_json::Value)` instead of `Err(ErrorMessage)`. So just keep
 this in mind if you do a paging call and specify the body as `serde_json::Value`.
