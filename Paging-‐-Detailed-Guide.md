@@ -35,14 +35,11 @@ Microsoft Graph specific error from the Response body in `ErrorMessage` except w
 
 ## Using Conveniance Methods and Traits
 
-You can however almost always get original response body using `serde_json::Value` from a paging call because 
-this sdk stores the response in a `serde_json::Value`, transferred in `Response` as `Vec<u8>`,
-for each `Response`. To get the original response body as `serde_json::Value` when using custom types, first
-add a use statement for `HttpResponseExt`, the sdk trait for `http::Response`: `use graph_rs_sdk::http::HttpResponseExt;`
+You can however almost always get original response body using `serde_json::Value` from a paging call because the sdk stores the response in a `serde_json::Value`, transferred in `Response` as `Vec<u8>`, for each `Response`. To get the original response body as `serde_json::Value` when using custom types, first add a use statement for `HttpResponseExt`, the sdk trait for `http::Response`: `use graph_rs_sdk::http::HttpResponseExt;`
 call the `json` method on the `http::Response<Result<T, ErrorMessage>>` which returns an `Option<serde_json::Value>`. 
-This `serde_json::Value`, in unsuccessful responses, will almost always be the Microsoft Graph Error.
-You can convert this `serde_json::Value` to the provided type, `ErrorMessage`,
-from `graph_rs_sdk::error::ErrorMessage`, or to whatever type you choose.
+
+
+This `serde_json::Value`, in unsuccessful responses, will almost always be the Microsoft Graph Error. You can convert this `serde_json::Value` to the provided type, `ErrorMessage`, from `graph_rs_sdk::error::ErrorMessage`, or to whatever type you choose.
 
 ```rust
 use graph_rs_sdk::http::HttpResponseExt;
