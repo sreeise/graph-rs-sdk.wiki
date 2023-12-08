@@ -15,8 +15,7 @@ different ways to get/call next link requests.
 
 ## Paging consumes the reqwest::Response
 
-All paging methods have their response body read in order to get the `@odata.nextLink` URL for calling next link requests. Because of this
-the original `reqwest::Response` is lost. However, the paging responses are re-wrapped in a Response object (`http::Response`) that is
+All paging methods have their response body read in order to get the `@odata.nextLink` URL for calling next link requests. The original `reqwest::Response` is consumed when the body is read. The returned paging responses are re-wrapped in a Response object (`http::Response`) that is
 similar to `reqwest::Response`. The main difference is that the paging calls must specify the type of response body in order to be
 called and the response that is returned can provide a reference to the body `response.body()` or you can take ownership of the body
 which will drop the response using `response.into_body()` whereas with `reqwest::Response` you don't have to specify the type of body
