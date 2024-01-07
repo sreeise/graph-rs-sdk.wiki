@@ -1,5 +1,7 @@
 ## SDK Token Credentials and Builders 
 
+*The following guide is for pre-release version* `2.0.0-beta.0`
+
 
 ### Warning
 This crate is undergoing major development in order to support all or most scenarios in the 
