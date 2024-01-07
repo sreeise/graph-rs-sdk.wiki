@@ -11,6 +11,10 @@ Knowledge base for graph-rs-sdk internal workings and codegen.
 * [Api Client Macros](https://github.com/sreeise/graph-rs-sdk/wiki/Macro-Wiki)
 * [Paging - Detailed Guide](https://github.com/sreeise/graph-rs-sdk/wiki/Paging-%E2%80%90-Detailed-Guide)
 
+# Microsoft Identity Platform SDK (graph-oauth) pre-release 2.0.0-beta.0
+* [User Guide](https://github.com/sreeise/graph-rs-sdk/wiki/Identity-Platform-SDK-User-Guide-(OAuth,-OpenId,-Interactive-Auth,-and-more))
+
+
 # Security
 
 - Please report any security vulnerabilities using the GitHub Security tab -> [Private Vulnerability Reporting](https://github.com/sreeise/graph-rs-sdk/security/advisories?state=Triage)
