@@ -1,12 +1,10 @@
 ## SDK Token Credentials and Builders 
 
-*The following guide is for pre-release version* `2.0.0-beta.0`
+There are two types of application builders and which one you use typically depends on your chosen oauth flow:
 
+- `PublicClientApplication`
+- `ConfidentialClientApplication`
 
-### Warning
-This crate is undergoing major development in order to support all or most scenarios in the 
-Microsoft Identity Platform where its possible to do so. The master branch on GitHub may have some
-unstable features. Any version that is not a pre-release version of the crate is considered stable.
 
 Use application builders to store your auth configuration and have the client
 handle the access token requests for you.
