@@ -9,6 +9,25 @@ There are two types of application builders and which one you use typically depe
 Use application builders to store your auth configuration and have the client
 handle the access token requests for you.
 
+Once you have built a `ConfidentialClientApplication` or a `PublicClientApplication`
+you can pass these to the graph client.
+
+Automatic token refresh is also done by passing the `ConfidentialClientApplication` or the
+`PublicClientApplication` to the `Graph` client.
+
+For more extensive examples see the
+[OAuth Examples](https://github.com/sreeise/graph-rs-sdk/tree/master/examples/oauth) in the examples/oauth
+directory on [GitHub](https://github.com/sreeise/graph-rs-sdk).
+
+
+```rust
+fn build_client(confidential_client: ConfidentialClientApplication<ClientSecretCredential>) {
+  let graph_client = GraphClient::from(&confidential_client);
+}
+```
+
+## Platform Overview
+
 Support for:
 
 - OpenId, Auth Code Grant, Client Credentials, Device Code, Certificate Auth
@@ -28,27 +47,6 @@ Support for:
 - [Interactive Auth Examples (feature = `interactive-auth`)](https://github.com/sreeise/graph-rs-sdk/tree/v2.0.0-beta.0/examples/identity_platform_auth)
 - [Certificate Auth (feature = `openssl`)](https://github.com/sreeise/graph-rs-sdk/tree/v2.0.0-beta.0/examples/certificate_auth)
 
-There are two main types for building your chosen OAuth or OpenId Connect Flow.
-
-- `PublicClientApplication`
-- `ConfidentialClientApplication`
-
-Once you have built a `ConfidentialClientApplication` or a `PublicClientApplication`
-you can pass these to the graph client.
-
-Automatic token refresh is also done by passing the `ConfidentialClientApplication` or the
-`PublicClientApplication` to the `Graph` client.
-
-For more extensive examples see the
-[OAuth Examples](https://github.com/sreeise/graph-rs-sdk/tree/master/examples/oauth) in the examples/oauth
-directory on [GitHub](https://github.com/sreeise/graph-rs-sdk).
-
-
-```rust
-fn build_client(confidential_client: ConfidentialClientApplication<ClientSecretCredential>) {
-  let graph_client = GraphClient::from(&confidential_client);
-}
-```
 
 ### Identity Platform Support
 
