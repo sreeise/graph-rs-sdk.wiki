@@ -3,10 +3,10 @@
 `ApiClient` is generally used in this wiki to describe any struct that is implementing Api methods for requests.
 All of these structs have their name end in `ApiClient`. For instance take `UsersApiClient` and `UsersIdApiClient`:
 
-https://github.com/sreeise/graph-rs-sdk/blob/a6e8c9b651ddd73b6f6d891cdd7d8dcf82cbe9d9/src/users/request.rs#L11
+https://github.com/sreeise/graph-rs-sdk/blob/master/src/users/request.rs
 
 ```rust
-resource_api_client!(UsersApiClient, UsersIdApiClient, ResourceIdentity::Users);
+api_client!(UsersApiClient, UsersIdApiClient, ResourceIdentity::Users);
 ```
 
 ## Http Macros
@@ -56,10 +56,10 @@ api_client_link!(calendar_views, CalendarViewApiClient);
 
 
 ***
-The `resource_api_client` macro generates the struct, fields, methods, and trait impl's for an `ApiClient`.  
+The `api_client` macro generates the struct, fields, methods, and trait impl's for an `ApiClient`.  
 
 ```rust
-resource_api_client!(UsersApiClient, UsersIdApiClient, ResourceIdentity::Users);
+api_client!(UsersApiClient, UsersIdApiClient, ResourceIdentity::Users);
 ```
 
 ***
