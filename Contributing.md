@@ -29,7 +29,7 @@ This project generally follows the same patterns/practices as other sdks for Mic
 ### Crates Making Up The Project: 
 
 - `graph-http`: Request/response execution and features including http client abstractions, streams, downloading/uploading, paging, etc. 
-- `graph-oauth`: [Microsoft Identity Platform](https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview) client SDK. Client for Authentication and Authorization.
+- `graph-oauth`: [Microsoft Identity Platform](https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview) client SDK. Includes auth flow builders for Authentication and Authorization.
 - `src (main crate)`: Houses all api client methods generated and the client itself. 
 - `graph-codegen`: Parsing OpenApi configs and the macro writing of api clients
 - `graph-core`: Houses code that is used by multiple or all of the individual crates in this repoository. 
